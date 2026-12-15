@@ -77,6 +77,17 @@ jobs:
         with:
           path: ./common/docs/_build/html
 
+  # Separate deploy job: upload+deploy in one job races artifact visibility (actions/deploy-pages#451)
+  deploy:
+    needs:
+      - check_repo
+      - build
+    if: github.ref == 'refs/heads/main' && needs.check_repo.outputs.is_main_repo == 'true'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
