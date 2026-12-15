@@ -35,7 +35,7 @@ jobs:
             type: rpm
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Set up environment
         run: |
